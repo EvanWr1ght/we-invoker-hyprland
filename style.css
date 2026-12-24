@@ -1,4 +1,7 @@
 :root {
+  --win-rgb: 13, 11, 20;
+  --win-alpha: 0.86;
+  --bg-brightness: 0.48;
   --bg-base: #07060b;
   --win-bg: rgba(13, 11, 20, 0.88);
   --win-border: rgba(192, 132, 252, 0.45);
@@ -33,7 +36,7 @@ html, body {
   position: fixed;
   inset: 0;
   background: url('bg.jpg') center/cover no-repeat, radial-gradient(circle at 50% 50%, #19122b 0%, #050408 100%);
-  filter: brightness(0.45) contrast(1.12);
+  filter: brightness(var(--bg-brightness)) contrast(1.12);
   transform: scale(1.02);
   z-index: 0;
   transition: background-image 0.4s ease;
@@ -74,7 +77,7 @@ html, body {
   left: 14px;
   right: 14px;
   height: 36px;
-  background: rgba(11, 9, 17, 0.9);
+  background: rgba(var(--win-rgb), var(--win-alpha));
   border: 1px solid var(--win-border);
   border-radius: 8px;
   display: flex;
