@@ -470,3 +470,36 @@ html, body {
     text-align: center;
   }
 }
+
+.combo-alert {
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 1.6px;
+  color: var(--text-muted);
+  margin-bottom: 6px;
+  padding: 3px 10px;
+  border-radius: 5px;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  text-transform: uppercase;
+  transition: all 0.2s ease;
+}
+
+.invoker-stage.combo-hit .combo-alert {
+  color: #090612;
+  background: #facc15;
+  border-color: #facc15;
+  box-shadow: 0 0 18px rgba(250, 204, 21, 0.75);
+}
+
+.chain-bar {
+  margin-top: 8px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.8px;
+  color: var(--accent);
+  padding: 4px 12px;
+  border-radius: 5px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}

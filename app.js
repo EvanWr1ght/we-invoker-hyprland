@@ -96,7 +96,7 @@ document.getElementById('tg-copy').addEventListener('click', function () {
 });
 
 // =========================================================================
-// ИНВОКЕР: 3D ORBS + КАСТ ЗАКЛИНАНИЙ (Q / W / E + R)
+// ИНВОКЕР: 3D ORBS + 10 ЗАКЛИНАНИЙ + ДЕТЕКТОР СЕРИИ ПРОКАСТОВ
 // =========================================================================
 const SPELL_BOOK = {
   'QQQ': { name: 'COLD SNAP', color: '#38bdf8' },
@@ -111,31 +111,105 @@ const SPELL_BOOK = {
   'QWE': { name: 'DEAFENING BLAST', color: '#facc15' }
 };
 
+const COMBO_RECIPES = [
+  {
+    seq: ['TORNADO', 'E.M.P.', 'CHAOS METEOR', 'DEAFENING BLAST'],
+    title: '★ CATACLYSM TEAMWIPE // 4-SPELL GODLIKE COMBO! ★'
+  },
+  {
+    seq: ['SUN STRIKE', 'CHAOS METEOR', 'DEAFENING BLAST'],
+    title: '★ EUL ONE-SHOT // SUN STRIKE + METEOR + BLAST! ★'
+  },
+  {
+    seq: ['TORNADO', 'CHAOS METEOR', 'DEAFENING BLAST'],
+    title: '★ CLASSIC 3-SPELL // TORNADO + METEOR + BLAST! ★'
+  },
+  {
+    seq: ['TORNADO', 'E.M.P.', 'ICE WALL'],
+    title: '★ MANA DRAIN LOCKDOWN // TORNADO + EMP + ICE WALL! ★'
+  },
+  {
+    seq: ['FORGE SPIRIT', 'COLD SNAP', 'ALACRITY'],
+    title: '★ PHYSICAL MELTDOWN // SPIRITS + COLD SNAP + ALACRITY! ★'
+  },
+  {
+    seq: ['TORNADO', 'COLD SNAP', 'SUN STRIKE'],
+    title: '★ SNIPER PICKOFF // TORNADO + COLD SNAP + SUN STRIKE! ★'
+  },
+  {
+    seq: ['ICE WALL', 'CHAOS METEOR', 'DEAFENING BLAST'],
+    title: '★ NO ESCAPE // ICE WALL + METEOR + BLAST! ★'
+  }
+];
+
 let activeOrbs = ['Q', 'W', 'E'];
+let spellHistory = new Array(0);
 let invokeCount = 0;
+let comboCount = 0;
 let invokeSurge = 0;
 let orbitAngle = 0;
+let comboTimerId = null;
 let weSpeedMultiplier = 1.0;
 
+const stageEl = document.getElementById('invoker-stage');
 const orbsPill = document.getElementById('orbs-pill');
 const castsPill = document.getElementById('casts-pill');
+const combosPill = document.getElementById('combos-pill');
 const spellBanner = document.getElementById('spell-banner');
+const comboAlertEl = document.getElementById('combo-alert');
+const chainBarEl = document.getElementById('chain-bar');
 const flashEl = document.getElementById('invoke-flash');
 
 function updateOrbDisplay() {
-  orbsPill.textContent = `[ ${activeOrbs[0]} - ${activeOrbs[1]} - ${activeOrbs[2]} ]`;
+  orbsPill.textContent = '[ ' + activeOrbs.join(' - ') + ' ]';
 }
 
 function pushOrb(orb) {
-  activeOrbs[0] = activeOrbs[1];
-  activeOrbs[1] = activeOrbs[2];
-  activeOrbs[2] = orb;
+  activeOrbs.shift();
+  activeOrbs.push(orb);
   updateOrbDisplay();
   invokeSurge = Math.min(1.0, invokeSurge + 0.35);
 
   if (orb === 'Q') setAccent('#38bdf8', 'rgba(56, 189, 248, 0.38)');
   if (orb === 'W') setAccent('#c084fc', 'rgba(192, 132, 252, 0.38)');
   if (orb === 'E') setAccent('#f97316', 'rgba(249, 115, 22, 0.38)');
+}
+
+function checkSpellCombos() {
+  for (let i = 0; i < COMBO_RECIPES.length; i++) {
+    const recipe = COMBO_RECIPES[i];
+    const len = recipe.seq.length;
+    if (spellHistory.length < len) continue;
+
+    let match = true;
+    const offset = spellHistory.length - len;
+    for (let j = 0; j < len; j++) {
+      if (spellHistory[offset + j] !== recipe.seq[j]) {
+        match = false;
+        break;
+      }
+    }
+
+    if (match) {
+      comboCount++;
+      combosPill.textContent = String(comboCount);
+      invokeSurge = 2.2;
+      setAccent('#facc15', 'rgba(250, 204, 21, 0.55)');
+
+      stageEl.classList.add('combo-hit');
+      comboAlertEl.textContent = recipe.title;
+
+      if (comboTimerId) clearTimeout(comboTimerId);
+      comboTimerId = setTimeout(() => {
+        stageEl.classList.remove('combo-hit');
+        comboAlertEl.textContent = 'READY // CAST 3-4 SPELL COMBO';
+      }, 2400);
+
+      spellHistory.length = 0;
+      return true;
+    }
+  }
+  return false;
 }
 
 function triggerInvoke() {
@@ -146,8 +220,16 @@ function triggerInvoke() {
   castsPill.textContent = String(invokeCount);
   invokeSurge = 1.6;
 
+  if (spellHistory.length === 0 || spellHistory[spellHistory.length - 1] !== spell.name) {
+    spellHistory.push(spell.name);
+    if (spellHistory.length > 4) spellHistory.shift();
+  }
+
+  chainBarEl.textContent = 'CHAIN: ' + spellHistory.join(' → ');
   setAccent(spell.color, spell.color + '66');
   spellBanner.textContent = `${spell.name} // [ ${activeOrbs.join(' - ')} ]`;
+
+  checkSpellCombos();
 
   flashEl.classList.add('active');
   setTimeout(() => flashEl.classList.remove('active'), 160);
@@ -165,7 +247,7 @@ document.getElementById('btn-invoke').addEventListener('click', (e) => {
   triggerInvoke();
 });
 
-document.getElementById('invoker-stage').addEventListener('click', triggerInvoke);
+stageEl.addEventListener('click', triggerInvoke);
 
 document.addEventListener('keydown', (e) => {
   if (e.key === '1' || e.key === '2') {
@@ -209,12 +291,10 @@ function renderInvokerOrbs() {
   const cosT = Math.cos(tiltX);
   const sinT = Math.sin(tiltX);
 
-  // Источник света
   const lx = 0.42, ly = 0.58, lz = 0.70;
 
-  // 1. Три орбитальные сферы (Q, W, E влияют на размер и рельеф каждой сферы)
   for (let k = 0; k < 3; k++) {
-    const thetaOrb = orbitAngle + k * 2.094395; // 120 градусов
+    const thetaOrb = orbitAngle + k * 2.094395;
     const cx = Math.cos(thetaOrb) * orbitR;
     const cy0 = Math.sin(thetaOrb * 2.0) * 0.14;
     const cz0 = Math.sin(thetaOrb) * orbitR;
@@ -245,7 +325,6 @@ function renderInvokerOrbs() {
           const idx = xp + yp * WIDTH;
           if (ooz > zBuffer[idx]) {
             zBuffer[idx] = ooz;
-            // Узор поверхности зависит от типа сферы (Q — грани льда, W — молнии, E — пламя)
             let pattern = 0;
             if (orbType === 'Q') pattern = Math.cos(phi * 6.0) * Math.cos(th * 6.0) * 0.14;
             else if (orbType === 'W') pattern = Math.sin(th * 8.0 + orbitAngle * 4.0) * 0.16;
@@ -259,7 +338,6 @@ function renderInvokerOrbs() {
     }
   }
 
-  // 2. Энергетическое кольцо связи между сферами
   for (let a = 0; a < 6.2832; a += 0.03) {
     const x = Math.cos(a) * orbitR;
     const y0 = Math.sin(a * 3.0 + orbitAngle * 2.0) * 0.05;

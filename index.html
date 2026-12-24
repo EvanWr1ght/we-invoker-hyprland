@@ -26,6 +26,7 @@
 
     <div class="waybar-right">
       <div class="pill">ORBS: <span id="orbs-pill">[ Q - W - E ]</span></div>
+      <div class="pill">COMBOS: <span id="combos-pill">0</span></div>
       <div class="pill">INVOKED: <span id="casts-pill">0</span></div>
       <div class="pill" id="clock-pill">00:00:00</div>
     </div>
@@ -33,24 +34,26 @@
 
   <!-- Рабочая область -->
   <main class="desktop">
-    <!-- Воркспейс 1: 3D Сферы Инвокера -->
+    <!-- Воркспейс 1: 3D Сферы Инвокера + Детектор прокастов -->
     <section id="ws-1" class="workspace active">
       <div class="hypr-win">
         <div class="win-bar">
           <div class="win-dots"><i></i><i></i><i></i></div>
-          <span id="win1-title">kitty — invoker_orbs_3d.sh [PRESS Q / W / E + R]</span>
+          <span id="win1-title">kitty — invoker_orbs_3d.sh [Q/W/E + R // CHAIN COMBOS]</span>
           <span>tty1</span>
         </div>
         <div class="invoker-stage" id="invoker-stage">
-          <div class="spell-banner" id="spell-banner">DEAFENING BLAST // Q - W - E</div>
+          <div class="combo-alert" id="combo-alert">READY // CAST 3-4 SPELL COMBO</div>
+          <div class="spell-banner" id="spell-banner">DEAFENING BLAST // [ Q - W - E ]</div>
           <pre id="ascii-canvas"></pre>
+          <div class="chain-bar" id="chain-bar">CHAIN: [ EMPTY ]</div>
           <div class="orb-controls">
             <button class="orb-btn orb-q" data-orb="Q">[Q] QUAS</button>
             <button class="orb-btn orb-w" data-orb="W">[W] WEX</button>
             <button class="orb-btn orb-e" data-orb="E">[E] EXORT</button>
             <button class="orb-btn orb-r" id="btn-invoke">[R] INVOKE</button>
           </div>
-          <div class="invoker-hint">[ Клавиши Q / W / E — выбор сфер, R — Invoke, ЛКМ по экрану — быстрый Invoke // 1 / 2 — столы ]</div>
+          <div class="invoker-hint">[ Q / W / E — сферы, R — Invoke (напр. WWQ+R -> WWW+R -> EEW+R -> QWE+R) // 1 / 2 — столы ]</div>
         </div>
       </div>
     </section>
