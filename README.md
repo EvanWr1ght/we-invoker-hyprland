@@ -9,7 +9,7 @@
 
 Интерактивные веб-обои для **Wallpaper Engine** в стилистике тайлингового оконного менеджера **Hyprland** (Arch Linux) и эстетике **Dota 2 (Invoker)** с полноценным симулятором сфер **Quas / Wex / Exort** и призыва всех 10 заклинаний.
 
-> **Первоисточник:** Проект создан на базе репозитория **[EvanWr1ght/we-archhyprland](https://github.com)** | Связь: **[magistraaaaal.t.me](https://t.me)**.
+> **Первоисточник:** Проект создан на базе репозитория **[EvanWr1ght/we-archhyprland](https://github.com/EvanWr1ght/we-archhyprland)** | Связь: **[magistraaaaal.t.me](https://magistraaaaal.t.me)**.
 
 ### ✨ Фичи
 * **Интерактивный каст заклинаний (`Q / W / E + R`)** — нажимай клавиши на клавиатуре или кнопки в окне, чтобы переключать 3D-сферы и призывать любой из 10 спеллов (*Sun Strike*, *Chaos Meteor*, *Tornado*, *Cold Snap*, *Deafening Blast* и др.).
@@ -29,7 +29,8 @@
 
 Interactive web wallpaper for **Wallpaper Engine** styled after the **Hyprland** tiling window manager (Arch Linux) and **Dota 2 (Invoker)**, featuring interactive 3D ASCII **Quas / Wex / Exort** orbs and all 10 invokeable spells.
 
-> **Origin / Credits:** Built upon **[EvanWr1ght/we-archhyprland](https://github.com)** | Contact: **[magistraaaaal.t.me](https://t.me)**.
+> **Origin / Credits:** Built upon **[EvanWr1ght/we-archhyprland](https://github.com/EvanWr1ght/we-archhyprland)** | Contact: **[magistraaaaal.t.me](https://magistraaaaal.t.me)**.
+
 
 ### ✨ Features
 * **Interactive Spell Casting (`Q / W / E + R`)** — press keys on your keyboard or click the on-screen buttons to cycle 3D orbs and invoke all 10 spells (*Sun Strike*, *Chaos Meteor*, *Tornado*, *Cold Snap*, *Deafening Blast*, etc.).
