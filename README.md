@@ -11,6 +11,8 @@
 
 > **Первоисточник:** Проект создан на базе репозитория **[EvanWr1ght/we-archhyprland](https://github.com/EvanWr1ght/we-archhyprland)** | Связь: **[magistraaaaal.t.me](https://magistraaaaal.t.me)**.
 
+>**STEAM WORKSHOP:** **[https://steamcommunity.com/sharedfiles/filedetails/?id=3863059342]** 
+
 ### ✨ Фичи
 * **Интерактивный каст заклинаний (`Q / W / E + R`)** — нажимай клавиши на клавиатуре или кнопки в окне, чтобы переключать 3D-сферы и призывать любой из 10 спеллов (*Sun Strike*, *Chaos Meteor*, *Tornado*, *Cold Snap*, *Deafening Blast* и др.).
 * **2 рабочих стола (`1 / 2`)** — переключение через верхний **Waybar** или клавишами `1` и `2`.
@@ -30,6 +32,8 @@
 Interactive web wallpaper for **Wallpaper Engine** styled after the **Hyprland** tiling window manager (Arch Linux) and **Dota 2 (Invoker)**, featuring interactive 3D ASCII **Quas / Wex / Exort** orbs and all 10 invokeable spells.
 
 > **Origin / Credits:** Built upon **[EvanWr1ght/we-archhyprland](https://github.com/EvanWr1ght/we-archhyprland)** | Contact: **[magistraaaaal.t.me](https://magistraaaaal.t.me)**.
+
+>**STEAM WORKSHOP:** **[https://steamcommunity.com/sharedfiles/filedetails/?id=3863059342]**
 
 
 ### ✨ Features
